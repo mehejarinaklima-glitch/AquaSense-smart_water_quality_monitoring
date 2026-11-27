@@ -1,0 +1,79 @@
+/* 3D Bangladesh sampling-site map. Follows the app theme:
+   light = Ocean Glass, dark = Aurora Plum. */
+
+.bd3d {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background:
+    radial-gradient(800px 380px at 50% 55%, color-mix(in srgb, var(--chart-1) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-secondary) 0%, color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-card)) 100%);
+}
+[data-theme="dark"] .bd3d {
+  background:
+    radial-gradient(800px 380px at 50% 55%, rgba(234, 166, 220, 0.12), transparent 70%),
+    radial-gradient(500px 260px at 85% 0%, rgba(154, 124, 242, 0.12), transparent 70%),
+    linear-gradient(180deg, #170f1c 0%, #120b16 100%);
+}
+.bd3d-svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; }
+.bd3d-svg:active { cursor: grabbing; }
+
+.bd3d-div { font-size: 11px; font-weight: 700; letter-spacing: .14em; paint-order: stroke; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.bd3d-card-title { font-size: 12.5px; font-weight: 650; }
+.bd3d-card-sub { font-size: 10.5px; font-weight: 500; }
+.bd3d-count { font-size: 13px; font-weight: 800; }
+
+.bd3d-traffic { animation: bdtraffic 2.2s linear infinite; }
+@keyframes bdtraffic { to { stroke-dashoffset: -32; } }
+.bd3d-pulse { transform-box: fill-box; transform-origin: center; animation: bdpulse 2.4s ease-out infinite; }
+@keyframes bdpulse { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+.m-route { animation: bdroute 1.4s linear infinite; }
+@keyframes bdroute { to { stroke-dashoffset: -26; } }
+
+/* Overlays */
+.bd3d-controls {
+  position: absolute; top: 12px; right: 12px; display: flex; gap: 4px; padding: 4px;
+  border-radius: 10px; background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  border: 1px solid var(--border-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.bd3d-controls button {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px;
+  border: none; background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 550; cursor: pointer;
+}
+.bd3d-controls button:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-glass-hover); }
+.bd3d-controls button.active { background: var(--grad-brand); color: #fff; box-shadow: var(--shadow-brand); }
+.bd3d-controls button:disabled { opacity: .45; }
+
+.bd3d-legend {
+  position: absolute; left: 12px; bottom: 26px; display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 12px; border-radius: 10px; font-size: 11.5px; color: var(--text-secondary);
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent); border: 1px solid var(--border-card);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+}
+.bd3d-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.bd3d-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.bd3d-legend b { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.bd3d-legend b.dash { height: 0; border-top: 2px dashed; background: none !important; }
+.bd3d-attr { position: absolute; right: 12px; bottom: 6px; margin: 0; font-size: 10px; color: var(--text-muted); opacity: .85; pointer-events: none; text-align: right; }
+
+/* Hover card */
+.m-map-tip {
+  position: absolute; transform: translate(18px, -50%); pointer-events: none; z-index: 3;
+  background: color-mix(in srgb, var(--bg-card) 95%, transparent); border: 1px solid var(--border-card);
+  border-radius: 12px; padding: 10px 12px; min-width: 210px; box-shadow: var(--shadow-pop); backdrop-filter: blur(10px);
+}
+.m-tip-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.m-tip-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); }
+.m-tip-grid { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.m-tip-grid b { color: var(--text-primary); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.m-tip-warn { margin-top: 6px; font-size: 11.5px; color: var(--warning); }
+
+@media (max-width: 640px) {
+  .bd3d { display: flex; flex-direction: column; }
+  .bd3d-legend { display: none; }
+  .bd3d-controls { position: static; order: -1; margin: 8px 8px 0; align-self: flex-start; }
+  .bd3d-controls button { padding: 0 8px; }
+  .bd3d-attr { position: static; font-size: 9px; padding: 0 10px 8px; text-align: left; }
+}

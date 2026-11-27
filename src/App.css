@@ -1,0 +1,19 @@
+/* App-level layout styles */
+.app-layout {
+  display: flex;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.app-main {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  max-height: 100svh;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 20px 16px;
+  }
+}

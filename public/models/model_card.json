@@ -1,0 +1,207 @@
+{
+ "dataset": {
+  "readings": 10560,
+  "samples": 352,
+  "from": "2026-08-26",
+  "to": "2026-11-13",
+  "samples_per_class": {
+   "Acidic": 18,
+   "Alkaline": 10,
+   "High TDS": 9,
+   "Multiple Issues": 48,
+   "Normal": 185,
+   "Turbid": 82
+  },
+  "train_readings": 8400,
+  "test_readings": 2160,
+  "train_samples": 280,
+  "test_samples": 72
+ },
+ "results": [
+  {
+   "model": "RandomForest",
+   "features": "raw",
+   "test_accuracy": 0.9726851851851852,
+   "precision_macro": 0.9770150937561124,
+   "recall_macro": 0.9704365079365079,
+   "f1_macro": 0.9735930425036132,
+   "cohen_kappa": 0.9571705113728021,
+   "roc_auc_ovr": 0.9974150014482047,
+   "cv_accuracy_mean": 0.9837630015195845,
+   "cv_accuracy_std": 0.00946156055720897,
+   "cv_folds": [
+    0.9726851851851852,
+    0.9766666666666667,
+    1.0,
+    0.9826086956521739,
+    0.9868544600938968
+   ]
+  },
+  {
+   "model": "XGBoost",
+   "features": "raw",
+   "test_accuracy": 0.9638888888888889,
+   "precision_macro": 0.9598616512177524,
+   "recall_macro": 0.917063492063492,
+   "f1_macro": 0.932713116056988,
+   "cohen_kappa": 0.9433059419733894,
+   "roc_auc_ovr": 0.9988768927831427,
+   "cv_accuracy_mean": 0.966123144665092,
+   "cv_accuracy_std": 0.0032067529567195723,
+   "cv_folds": [
+    0.9638888888888889,
+    0.9671428571428572,
+    0.9714285714285714,
+    0.966183574879227,
+    0.9619718309859155
+   ]
+  },
+  {
+   "model": "MLP",
+   "features": "raw",
+   "test_accuracy": 0.9583333333333334,
+   "precision_macro": 0.9607279693486591,
+   "recall_macro": 0.9464285714285715,
+   "f1_macro": 0.9527665317139001,
+   "cohen_kappa": 0.9344461305007588,
+   "roc_auc_ovr": 0.9874810467310468,
+   "cv_accuracy_mean": 0.9388004451831764,
+   "cv_accuracy_std": 0.024366415998195605,
+   "cv_folds": [
+    0.9583333333333334,
+    0.9152380952380952,
+    0.9428571428571428,
+    0.9705314009661836,
+    0.9070422535211268
+   ]
+  },
+  {
+   "model": "SVM",
+   "features": "raw",
+   "test_accuracy": 0.9601851851851851,
+   "precision_macro": 0.965653108655137,
+   "recall_macro": 0.9650793650793652,
+   "f1_macro": 0.9652978256537973,
+   "cohen_kappa": 0.9376911930445984,
+   "roc_auc_ovr": 0.9848448818253505,
+   "cv_accuracy_mean": 0.9162887502146535,
+   "cv_accuracy_std": 0.023605072428167825,
+   "cv_folds": [
+    0.9601851851851851,
+    0.9004761904761904,
+    0.9204761904761904,
+    0.8942028985507247,
+    0.9061032863849765
+   ]
+  },
+  {
+   "model": "Hybrid Stack(RF+XGB+ET)->LR",
+   "features": "engineered",
+   "test_accuracy": 0.9902777777777778,
+   "precision_macro": 0.9928062678062678,
+   "recall_macro": 0.9958333333333332,
+   "f1_macro": 0.9942508878541915,
+   "cohen_kappa": 0.984811042131276,
+   "roc_auc_ovr": 0.9992819050162801,
+   "cv_accuracy_mean": 0.9907827593580809,
+   "cv_accuracy_std": 0.0073001835059783166,
+   "cv_folds": [
+    0.9902777777777778,
+    0.9804761904761905,
+    1.0,
+    0.9855072463768116,
+    0.9976525821596244
+   ]
+  }
+ ],
+ "hybrid": {
+  "confusion_matrix": [
+   [
+    90,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    30,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    30,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    210,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    960,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    6,
+    15,
+    819
+   ]
+  ],
+  "per_class": {
+   "Acidic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 90.0
+   },
+   "Alkaline": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 30.0
+   },
+   "High TDS": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 30.0
+   },
+   "Multiple Issues": {
+    "precision": 0.9722,
+    "recall": 1.0,
+    "f1-score": 0.9859,
+    "support": 210.0
+   },
+   "Normal": {
+    "precision": 0.9846,
+    "recall": 1.0,
+    "f1-score": 0.9922,
+    "support": 960.0
+   },
+   "Turbid": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1-score": 0.9873,
+    "support": 840.0
+   }
+  }
+ }
+}
